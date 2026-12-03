@@ -20,9 +20,15 @@ jobs:
           const deployer = fs.readFileSync("deployer/index.html", "utf8");
           const contract = fs.readFileSync("realm/releasetrail.gno", "utf8");
           const module = fs.readFileSync("realm/gnomod.toml", "utf8");
-          assert.equal(root, deployer, "Root and deployer pages must match");
-          const m = root.match(/<script>([\s\S]*?)<\/script>/);
+          assert.ok(root.includes("Every release"), "Root should be the public ReleaseTrail app");
+          assert.ok(deployer.includes("ReleaseTrail Onyx Deployer"), "Legacy deployer should be preserved");
+          const m = deployer.match(/<script>([\s\S]*?)<\/script>/);
           assert.ok(m, "Deployer must include a browser script");
+          const appScript = root.match(/<script>([\s\S]*?)<\/script>/);
+          assert.ok(appScript, "Public app must include a browser script");
+          fs.writeFileSync("/tmp/releasetrail-app.js", appScript[1]);
+          cp.execFileSync("node", ["--check", "/tmp/releasetrail-app.js"]);
+          assert.ok(appScript[1].includes('type:"/vm.m_call"'), "Public app must use real Gno contract calls");
           fs.writeFileSync("/tmp/releasetrail-deployer.js", m[1]);
           cp.execFileSync("node", ["--check", "/tmp/releasetrail-deployer.js"]);
           assert.ok(m[1].includes("const SOURCE="+JSON.stringify(contract)+";"), "Embedded contract must match realm source");

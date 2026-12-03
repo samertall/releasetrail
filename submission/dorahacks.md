@@ -1,6 +1,6 @@
 # DoraHacks submission — ReleaseTrail
 
-> Draft only. **Do not submit until the contract is enabled and working publicly on Onyx, a genuine demo video exists, and all required links are verified.** Native source tests passed on CI; add-package transaction succeeded, but the package is inert and no working demo has been verified.
+> **Submission draft updated 2026-12-03:** The Gno.land realm is now **live and publicly readable** and native tests have passed. The core user journeys still require confirmed signed Publish and independent Review transactions; a genuine demo video is not yet recorded. The DoraHacks entry is **not submitted**.
 
 ## Project name
 ReleaseTrail
@@ -23,12 +23,14 @@ Gno, Gno.land realm, gnoweb Markdown renderer, `chain/runtime` and `strconv`/`st
 https://github.com/samertall/releasetrail
 
 ## Live testnet URL
-**Not live yet:** the Gno.land package submission succeeded but the realm is still `inert` and awaiting approval as of 2026-11-23.
+**Live and publicly readable (verified 2026-12-03).** The contract's public page renders, though no releases have been published yet.
 
-Target after activation: https://onyx.testnets.gno.land/r/g1z4kaltz0g3qj5ey8jefjwfkeqah428vv4syy85/releasetrail
+Canonical Gno.land realm: https://onyx.testnets.gno.land/r/g1z4kaltz0g3qj5ey8jefjwfkeqah428vv4syy85/releasetrail
+
+Public frontend: https://releasetrail.vercel.app/
 
 ## On-chain contract path
-`gno.land/r/g1z4kaltz0g3qj5ey8jefjwfkeqah428vv4syy85/releasetrail` — submitted on Onyx, awaiting enablement
+`gno.land/r/g1z4kaltz0g3qj5ey8jefjwfkeqah428vv4syy85/releasetrail` — active and publicly browsable
 
 ## Transaction proof
 - Add package: `5d3b2211a5f01d01ad25e31844708d79eb900a108365271bc85d0e30586dacc5` — executed with `msg:0,success:true` at Onyx block 1,351,554. [Receipt](https://rpc.onyx.testnets.gno.land:443/tx?hash=0x5d3b2211a5f01d01ad25e31844708d79eb900a108365271bc85d0e30586dacc5). This is **package submission, not activation**.
@@ -37,7 +39,7 @@ Target after activation: https://onyx.testnets.gno.land/r/g1z4kaltz0g3qj5ey8jefj
 - Retract a demo release (optional): [ACTUAL_TX_HASH]
 
 ## Demo video
-**Pending.** Record a genuine working demo after the Gno.land package is enabled. Do not submit a simulated, AI-generated or static-only video as an on-chain functional demonstration.
+**Pending signed usage.** Record a real functional demonstration once Publish and Review transactions succeed. Do not substitute a simulation or generated fake transactions.
 
 ## Builder
 Samer Tallauze — Product Design & Engineering; Amman, Jordan. [https://samertall.com](https://samertall.com)

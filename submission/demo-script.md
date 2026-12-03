@@ -1,15 +1,25 @@
-# ReleaseTrail — 90-second demo recording script
+# ReleaseTrail — genuine Gnome Tavern demonstration (90 seconds)
 
-> This is a storyboard, not evidence of a recorded or working demo.
+> Recording plan, **not a completed video**. Do not show invented signatures, fake counters, or synthetic transaction UI. Use real screenshots/screen recordings of the live application, Adena approvals and transaction receipts. Narrate with a natural human voice, such as ElevenLabs, after confirming all visible actions.
 
-| Time | Visual | Voice-over |
+| Time | Actual visual to record | Spoken narration (draft) |
 | --- | --- | --- |
-| 0:00–0:10 | Title: ReleaseTrail + live testnet URL | “Product releases are easy to announce but hard to independently verify. Meet ReleaseTrail.” |
-| 0:10–0:22 | gnoweb homepage, actions, source code | “ReleaseTrail is a real stateful Gno realm. The registry and user interface are rendered directly from the blockchain.” |
-| 0:22–0:40 | Wallet A calls `Publish`; show transaction success | “A publisher commits a product version, release notes and an HTTPS evidence URL. Their wallet identity and block height become part of the record.” |
-| 0:40–0:55 | Release detail, repository evidence | “The record is public, searchable by release ID, and keeps external evidence attached.” |
-| 0:55–1:10 | Wallet B calls `Review(id, "verify")` | “A separate wallet can verify or flag the release once. Its address and decision are preserved on-chain.” |
-| 1:10–1:20 | Show self-review rejection + Retract status | “Self-review is blocked, and retracting a claim never deletes the audit history.” |
-| 1:20–1:30 | Show public GitHub repo and tests | “No backend, no account database — just an open, auditable on-chain record. Built with Gno.” |
+| 0:00–0:10 | Browser on https://releasetrail.vercel.app, Onyx status and registry | “ReleaseTrail turns software release claims into transparent on-chain records.” |
+| 0:10–0:21 | Official Gno realm and GitHub source | “Our public Gno.land realm is live on the Onyx testnet. The contract, history and interface are all inspectable.” |
+| 0:21–0:40 | Publisher signs a real `Publish` transaction in Adena. Show resulting transaction hash and receipt | “A wallet signs a product milestone, its version and an HTTPS evidence link. The chain records its author and block height.” |
+| 0:40–0:51 | Refresh the public registry and open the released record | “Anyone can inspect this release and follow the supporting evidence.” |
+| 0:51–1:10 | Distinct wallet signs a real `Review` and its receipt succeeds | “Another wallet records a verify or flag decision, creating a transparent review trail.” |
+| 1:10–1:19 | Refreshed canonical realm showing actual reviewer and counts | “Reviews remain visible, and publishers cannot review their own release.” |
+| 1:19–1:30 | GitHub tests, open-source code, logo and public URLs | “No proprietary account backend—just an open Gno realm. ReleaseTrail: ship with evidence, verify with your wallet.” |
 
-Before recording, verify the actual testnet deployment and transactions. Show transaction hashes or explorer page on screen when possible. Do not include false or simulated on-chain action in the final contest demo.
+**Optional additional footage:** Show a separate disposable test release and its real `Retract` transaction, keeping the main launch milestone active.
+
+**Capture quality:** 1920×1080 landscape, readable zoom (110–125%), cursor visible, natural human narration at relaxed pace, no music overpowering speech. Avoid displaying sensitive wallet details.
+
+**Before publishing the video:**
+- [ ] Check public `Render` shows at least one release
+- [ ] Publish transaction receipt verified successful
+- [ ] Review by a distinct wallet receipt verified successful
+- [ ] Show exact URL of realm, public source, and demo app
+- [ ] Video uploaded to public YouTube and URL verified
+- [ ] Add YouTube URL to `submission/final-buidl-entry.md` and DoraHacks

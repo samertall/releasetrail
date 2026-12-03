@@ -4,7 +4,7 @@
 
 ReleaseTrail is an open-source, on-chain product release and independent-attestation registry built for [Gno.land](https://gno.land/). It lets builders publish immutable release milestones, link evidence (repository, deployed demo, changelog, accessibility report), and collect transparent wallet-signed **verify** or **flag** reviews. Project owners can retract a claim, but cannot erase history or reviews.
 
-> **Gnome Tavern 2026 status (2026-11-23):** ReleaseTrail's `MsgAddPackage` was accepted on Onyx (`onyx-1`) at block **1,351,554**, but the package is currently **inert and awaiting approval**. The realm is **not live or callable yet**. Do **not** present it as a working deployment until the package is enabled, its public page loads, and feature transactions succeed.
+> **Gnome Tavern 2026 status (verified 2026-12-03):** ReleaseTrail's Onyx `MsgAddPackage` succeeded at block **1,351,554**, and the package is now **live**. Public `Render` and function introspection were verified against the Onyx RPC. The registry currently has **0 releases and 0 independent verifications**; signed product and review transactions are still required for the full demo. The [live ReleaseTrail application](https://releasetrail.vercel.app/) and [canonical Gno realm](https://onyx.testnets.gno.land/r/g1z4kaltz0g3qj5ey8jefjwfkeqah428vv4syy85/releasetrail) are available.
 
 ## Why it exists
 
@@ -50,6 +50,8 @@ Publisher / calling realm          Independent reviewer / calling realm
 - `scripts/deploy-onyx.sh` – interactive `gnokey` deploy helper (never contains a key)
 - `submission/dorahacks.md` – short description, suggested demo, exact completion checklist
 - `submission/demo-script.md` – recording storyboard and repeatable transaction sequence
+- `app.html` and `index.html` – accessible, responsive, publicly deployed launch UI with on-chain registry data and Adena-signed Publish, Review and Retract actions
+- `deployer/index.html` – archived, separate Onyx add-package deployment page
 
 ## Run and test locally
 
@@ -93,7 +95,7 @@ The script copies the Gno realm to a temporary directory, rewrites the module pa
 
 [Onyx transaction receipt](https://rpc.onyx.testnets.gno.land:443/tx?hash=0x5d3b2211a5f01d01ad25e31844708d79eb900a108365271bc85d0e30586dacc5) — `msg:0,success:true`, block 1,351,554.
 
-**Package activation status:** [Check current Onyx package metadata](https://rpc.onyx.testnets.gno.land:443/abci_query?path=%22vm%2Fqpkgmeta_json%22&data=0x676e6f2e6c616e642f722f67317a346b616c747a306733716a356579386a65666a77666b6571616834323876763473797938352f72656c65617365747261696c). On 2026-11-23, status was `inert` with reason `waiting for a package approver to enable it`; the realm's live web page still returned 404.
+**Package activation status:** [Onyx package metadata](https://rpc.onyx.testnets.gno.land:443/abci_query?path=%22vm%2Fqpkgmeta_json%22&data=0x676e6f2e6c616e642f722f67317a346b616c747a306733716a356579386a65666b6571616834323876763473797938352f72656c65617365747261696c) — verified `live` on 2026-12-03. The Gno.land public realm page renders.
 
 **Target page after enablement:**
 
@@ -139,9 +141,10 @@ https://github.com/samertall/releasetrail
 - [x] Public GitHub repository with THIS source (https://github.com/samertall/releasetrail)
 - [x] Native `gno lint` and `gno test` passing in CI (and shell syntax check)
 - [x] Onyx add-package transaction included and executed successfully (package `inert`)
-- [ ] Package approved/enabled and live realm accessible on Onyx testnet
-- [ ] Publish, independent Review and Retract transactions confirmed
-- [ ] Demo video with the chain interaction and live URLs
+- [x] Package approved/enabled and live realm accessible on Onyx testnet
+- [ ] Publish and independent Review transactions confirmed (requires wallet signatures)
+- [ ] Optional Retract transaction confirmed (use disposable test release, not the primary launch milestone)
+- [ ] Genuine demo video with the chain interaction and live URLs
 - [ ] DoraHacks BUIDL submitted once, with links and honest technical details
 
 ## License
